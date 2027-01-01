@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mayank Kumar, mostly unstable</title>
+<meta name="claude:search" content="Animated psychedelic portfolio site of an AI engineer and developer. Seven live poster scenes: a liquid name that melts between English and Hindi, a wall of watching eyes, a mandala solar system of coding agents, slit-scan type, an exploded head, growing mushrooms and a talking mouth. Visitors scroll, poke the art and find projects, experience and contact links.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Modak&display=swap">
+<style>
+:root{color-scheme:dark;--black:#000;--bone:#f6efdf;--pink:#ff2d87;--tang:#ff6a13;--sun:#ffc21a;--aqua:#3fe0c5;--blue:#1a17e6;--red:#e8201c;
+ --fat:"Modak","Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{margin:0;background:var(--black);color:var(--bone);font:500 18px/1.5 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h2{font:400 clamp(52px,8.2vw,124px)/.82 var(--fat);text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+section{position:relative;isolation:isolate;overflow:clip}
+.in{width:min(1240px,100%);margin:auto;padding-inline:clamp(18px,4vw,48px)}
+.art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.drip{position:absolute;top:-1px;left:0;width:100%;height:190px;z-index:3;pointer-events:none;display:block}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:4px 22px 0;border-radius:14px 26px 16px 28px;background:var(--b,var(--bone));color:var(--c,#000);font-weight:700;text-decoration:none;transition:border-radius .35s}
+.btn:hover{border-radius:28px 14px 30px 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:#000;height:52px}
+nav .in{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);height:100%;font-weight:600;font-size:16px}
+nav a{text-decoration:none;padding-block:12px}nav a:hover{text-decoration:underline}
+nav .me{font:400 25px/1 var(--fat);margin-right:auto;padding-top:15px}
+#calm{min-height:36px;padding:3px 14px 0;border-radius:10px 18px 12px 20px;background:var(--sun);color:#000;font-weight:700;white-space:nowrap}
+@media(max-width:620px){nav .opt{display:none}}
+#top{height:calc(100svh - 52px);min-height:560px;max-height:1100px;background:var(--pink);cursor:crosshair}
+#top h1{position:absolute;inset:0 0 auto;text-align:center;font:400 27vw/1 var(--fat);opacity:0;pointer-events:none}
+.nogl #top h1{opacity:1}
+.pool{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(22px,4vh,44px)}
+.nogl .pool{background:#000;padding-top:24px}
+.pool .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px 40px;align-items:end}
+.pool .say{font:400 clamp(32px,4.5vw,62px)/.92 var(--fat)}
+.pool .say span{display:block}.pool p{max-width:40ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+@media(max-width:720px){.pool .in{grid-template-columns:minmax(0,1fr)}.pool p{font-size:17px}}
+</style>
+<nav aria-label="Main"><div class="in">
+ <a class="me" href="#top">Mayank</a>
+ <a href="#work">Work</a><a class="opt" href="#experience">Experience</a><a class="opt" href="#clients">Clients</a><a href="#contact">Contact</a>
+ <button id="calm" type="button" aria-pressed="false">Stabilise</button>
+</div></nav>
+
+<section id="top">
+ <canvas class="art" id="c-hero" aria-hidden="true"></canvas>
+ <h1>Mayank Kumar</h1>
+ <div class="pool"><div class="in">
+  <div class="say"><span>I build things.</span> <span>I automate things.</span> <span>I make ideas work.</span></div>
+  <div><p>I’m Mayank Kumar, an AI engineer and developer in Greater Noida, India. I turn manual work into software that runs on its own.</p>
+  <div class="acts"><a class="btn" href="#work" style="--b:var(--sun)">See the work</a><a class="btn" href="#contact" style="--b:var(--pink)">Hire me</a></div></div>
+ </div></div>
+</section>
+
+<style>
+#work{background:var(--blue);color:#f0eefc;min-height:min(100svh,980px);padding:210px 0 120px;cursor:crosshair}
+#work .box{width:min(560px,100%)}
+#work h2{margin-bottom:26px}
+#work p+p{margin-top:14px}
+#work .tip{margin-top:22px;font-weight:700}
+#work canvas{z-index:-2}#c-eyes{z-index:-1!important}
+.stack{margin-top:16px;font-size:16px;font-weight:600}
+@media(max-width:860px){#work{padding-bottom:460px}}
+</style>
+<section id="work">
+ <svg class="drip" data-c="#000" aria-hidden="true"></svg>
+ <canvas class="art" id="c-melt" aria-hidden="true"></canvas><canvas class="art" id="c-eyes" aria-hidden="true"></canvas>
+ <div class="in"><div class="box">
+  <h2>It never blinks first</h2>
+  <p>The Competitor Intelligence Engine watches rival companies’ websites around the clock. When a price, a service or a page moves, it notices, pulls the change into a database and writes up what it means.</p>
+  <p>Built for India’s home services market, starting in Chennai. It reads pages by structure instead of hardcoded selectors, so a redesign doesn’t knock it out.</p>
+  <p class="stack">Python, FastAPI, Playwright, PostgreSQL, Redis, OpenAI, React</p>
+  <div class="acts"><a class="btn" style="--b:#f0eefc;--c:#1a17e6" href="https://github.com/mostlyunstable/competitor-intelligence-engine">Read the code</a></div>
+  <p class="tip">Poke anywhere to change something. They’ll notice.</p>
+ </div></div>
+</section>
+
+<style>
+#aura{background:#000;padding:190px 0 0}
+#aura .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+#aura h2{color:var(--sun)}
+#stage{position:relative;height:clamp(440px,54vw,700px);margin-top:10px}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#stage button{position:absolute;transform:translate(-50%,-50%);border-radius:50%}
+#stage button span{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);font-size:16px;font-weight:600;line-height:1.1;width:max-content;max-width:92px}
+#stage button[aria-pressed=true] span{color:var(--sun)}
+#cap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(330px,80%);text-align:center;line-height:1.35;font-size:17px;min-height:118px}
+#cap b{display:block;font:400 32px/1 var(--fat);color:var(--sun);margin-bottom:2px}
+@media(max-width:860px){#aura .head{grid-template-columns:minmax(0,1fr)}#stage{height:430px}#stage button span{display:none}
+ #cap{position:static;transform:none;margin:0 auto;padding:22px 0 50px;min-height:170px;width:min(330px,90%)}}
+</style>
+<section id="aura">
+ <svg class="drip" data-c="#1a17e6" aria-hidden="true"></svg>
+ <div class="in head">
+  <h2>AURA keeps the agents in orbit</h2>
+  <div><p>Give it an engineering goal. AURA plans it, splits it into tasks and sends it past a ring of specialist agents until there’s a pull request worth reading. Each task runs in its own git worktree and sandbox, and nothing merges without a human.</p>
+  <p class="stack">Python, FastAPI, PostgreSQL, Docker, GitHub API</p>
+  <div class="acts"><a class="btn" style="--b:var(--sun)" href="https://github.com/mostlyunstable/AURA--AUTOMATED-USER-RAG-AGENT">Read the code</a></div></div>
+ </div>
+ <div id="stage"><canvas id="c-aura" aria-hidden="true"></canvas></div>
+ <div id="cap"></div>
+</section>
+
+<style>
+#head{background:var(--bone);color:#000;padding:200px 0 110px}
+#head .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 60px;align-items:center}
+#c-head{width:100%;height:clamp(560px,66vw,860px);display:block}
+#head h2{margin-bottom:28px}
+#slabs button{display:block;width:100%;text-align:left;padding:13px 0 10px;border-top:3px solid #000;line-height:1.35}
+#slabs li:last-child button{border-bottom:3px solid #000}
+#slabs b{display:block;font:400 30px/1 var(--fat);padding-top:5px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#slabs button[aria-pressed=true] b{transform:translateX(14px);color:#d3105f}
+@media(max-width:860px){#head .in{grid-template-columns:minmax(0,1fr)}#c-head{height:520px}#head .txt{order:-1}}
+</style>
+<section id="head">
+ <svg class="drip" data-c="#000" aria-hidden="true"></svg>
+ <div class="in"><canvas id="c-head" role="img" aria-label="A head cut into five floating slices, each with coloured rings inside"></canvas>
+ <div class="txt"><h2>What’s in there</h2><ul id="slabs"></ul></div></div>
+</section>
+
+<style>
+#experience{background:#000;padding:210px 0 130px}
+#experience .in{position:static}
+#experience h2{margin-bottom:70px}
+.jobs{margin-left:36%}
+.jobs li+li{margin-top:64px}
+.jobs h3{font:400 clamp(38px,5.4vw,80px)/.9 var(--fat);color:transparent;white-space:nowrap;width:max-content;padding-top:.12em}
+.nogl .jobs h3{color:var(--pink)}
+.jobs .r{font-weight:700;color:var(--sun)}
+.jobs p{max-width:58ch}
+@media(max-width:720px){.jobs{margin-left:22%}.jobs h3{font-size:clamp(28px,8.6vw,46px)}}
+</style>
+<section id="experience">
+ <canvas class="art" id="c-smear" aria-hidden="true"></canvas>
+ <svg class="drip" data-c="#f6efdf" aria-hidden="true"></svg>
+ <div class="in"><h2>Work arrives messy</h2>
+ <ol class="jobs">
+  <li><h3>K. Shah</h3><p class="r">Automation engineer, Sep to Nov 2026, remote internship with Krunalkumar Shah</p><p>Scraping and ingestion pipelines that handle 50 to 100 leads a day, and a Gmail outreach tool built on the OpenAI API and Gmail OAuth.</p></li>
+  <li><h3>Utservio</h3><p class="r">Automation engineer, Jun to Aug 2026, remote internship</p><p>A monitoring system for competitors’ pricing, services and market moves, plus the KPI framework and dashboard plan around it.</p></li>
+  <li><h3>ArMedias</h3><p class="r">Web developer, Apr to May 2026, hybrid internship</p><p>Front end and back end on three live sites in HTML, CSS, JavaScript and Flask. My UI fixes cut production bugs by about 40%.</p></li>
+  <li><h3>Mindrift</h3><p class="r">AI engineer, Feb to Apr 2026, freelance</p><p>Reviewed AI responses across more than 50 structured prompts, and built scraping and automation workflows for training data.</p></li>
+ </ol></div>
+</section>
+
+<style>
+#clients{background:#0fa79b;color:#000;padding:210px 0 0}
+#clients .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 60px}
+#clients h2{margin-bottom:34px}
+#clients .big{display:block;text-decoration:none;padding:16px 0 14px;border-top:4px solid #000}
+#clients .big b{display:block;font:400 clamp(34px,3.9vw,56px)/.95 var(--fat);padding-top:8px}
+#clients .big:hover b{color:var(--bone)}
+#clients .big u{font-weight:700}
+#shrooms{width:100%;height:auto;display:block;align-self:end;overflow:visible}
+.sh{transform-origin:50% 100%;transform-box:fill-box;transform:scale(.25,.02);transition:transform 1.3s cubic-bezier(.25,1.45,.45,1)}
+.up .sh{transform:none}
+.sway{transform-origin:50% 100%;transform-box:fill-box;animation:sway 6s ease-in-out infinite alternate}
+.calm .sway{animation-play-state:paused}
+@keyframes sway{from{transform:skewX(-2.5deg)}to{transform:skewX(2.5deg)}}
+#clients .wins{padding-bottom:60px;margin-top:38px}
+#clients .wins li{margin-top:8px}
+@media(max-width:860px){#clients .in{grid-template-columns:minmax(0,1fr)}#clients .wins{padding-bottom:0}}
+</style>
+<section id="clients">
+ <svg class="drip" data-c="#000" aria-hidden="true"></svg>
+ <div class="in"><div>
+  <h2>Live and growing</h2>
+  <a class="big" href="https://dubaiburqacollections.in/home.php"><b>Dubai Burqa Collections</b>An online store for abayas and Islamic wear. <u>Visit the store</u></a>
+  <a class="big" href="https://armedias.com"><b>ArMedias</b>The business website of a software company. <u>Visit the site</u></a>
+  <div class="wins"><h3 style="font:400 34px/1 var(--fat)">Two hackathon wins</h3><ul>
+   <li><strong>₹30,000, second place.</strong> Ideathon, KR Mangalam University</li>
+   <li><strong>₹20,000, third place.</strong> Build With Bharat 4.0, KCC Institute of Technology and Management</li></ul></div>
+ </div>
+ <svg id="shrooms" viewBox="0 0 600 640" role="img" aria-label="Two mushrooms, one for each prize, as tall as the prize was big"></svg></div>
+</section>
+
+<style>
+#contact{background:var(--sun);color:var(--bone);min-height:min(100svh,1000px);display:grid;place-items:center;padding:250px 18px 190px}
+#mouth{width:min(600px,76vw);text-align:center;padding:10px 0}
+#mouth h2{font-size:clamp(44px,7vw,92px);margin-bottom:12px}
+#mouth .mail{font-weight:700;font-size:clamp(17px,2.2vw,24px);display:inline-block;padding:6px 0;white-space:nowrap}
+#mouth .acts{justify-content:center;margin-top:8px}
+#mouth .links{display:flex;justify-content:center;gap:24px;margin-top:10px;font-weight:700}
+#mouth .links a{padding:10px 0}
+footer{background:#000;padding:20px 0;font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between}
+</style>
+<section id="contact">
+ <canvas class="art" id="c-mouth" aria-hidden="true"></canvas>
+ <svg class="drip" data-c="#0fa79b" aria-hidden="true"></svg>
+ <div id="mouth"><h2>Say something</h2>
+  <p>I’m freelancing now. Tell me what’s eating your time.</p>
+  <a class="mail" href="mailto:kumarmayank3689@gmail.com">kumarmayank3689@gmail.com</a>
+  <div class="acts"><button class="btn" id="copy" type="button" style="--b:var(--aqua)">Copy email</button></div>
+  <div class="links"><a href="https://github.com/mostlyunstable">GitHub</a><a href="https://www.linkedin.com/in/mayank-kumar-01962432b">LinkedIn</a></div>
+ </div>
+</section>
+<footer><div class="in"><span>Mayank Kumar, Greater Noida, India</span><a href="#top">Back to the top</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],TAU=Math.PI*2;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>x*x*(3-2*x),lerp=(a,b,t)=>a+(b-a)*t;
+const DPR=Math.min(devicePixelRatio||1,1.5),C={bone:'#f6efdf',pink:'#ff2d87',tang:'#ff6a13',sun:'#ffc21a',aqua:'#3fe0c5',blue:'#1a17e6',red:'#e8201c',vio:'#8b3dff'};
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* ---------- one clock for every scene ---------- */
+const scenes=[];let T=6,last=0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,dirty=true;
+const mouse={x:-1,y:-1,on:false};
+const io=new IntersectionObserver(es=>{for(const e of es){const s=scenes.find(s=>s.el===e.target);if(s){s.vis=e.isIntersecting;dirty=true}}},{rootMargin:'80px'});
+function scene(el,o){o.el=el;scenes.push(o);io.observe(el);const ro=new ResizeObserver(()=>{o.size&&o.size();dirty=true});ro.observe(el);return o}
+function local(el){const r=el.getBoundingClientRect();return{x:mouse.x-r.left,y:mouse.y-r.top,in:mouse.on&&mouse.y>=r.top&&mouse.y<=r.bottom}}
+function fit(cv){const w=cv.clientWidth,h=cv.clientHeight;cv.width=Math.max(1,w*DPR);cv.height=Math.max(1,h*DPR);return[w,h]}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!calm)T+=dt;
+ if(!calm||dirty){dirty=false;for(const s of scenes)if(s.vis)s.draw(calm?0:dt)}requestAnimationFrame(tick)}
+addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true;dirty=true},{passive:true});
+addEventListener('pointerdown',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true;dirty=true},{passive:true});
+document.addEventListener('pointerleave',()=>mouse.on=false);
+addEventListener('scroll',()=>dirty=true,{passive:true});
+const calmB=$('#calm');
+function setCalm(v){calm=v;calmB.textContent=v?'Destabilise':'Stabilise';calmB.setAttribute('aria-pressed',v);document.documentElement.classList.toggle('calm',v);dirty=true}
+calmB.onclick=()=>setCalm(!calm);setCalm(calm);
+
+/* ---------- shader helper ---------- */
+function GL(cv,frag){const g=cv.getContext('webgl2',{antialias:false,alpha:false});if(!g)return null;
+ const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));return o};
+ const p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,`#version 300 es
+void main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}`));
+ g.attachShader(p,sh(g.FRAGMENT_SHADER,`#version 300 es
+precision highp float;out vec4 o;uniform vec2 R;uniform float T,K;
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+`+frag));g.linkProgram(p);g.useProgram(p);const u={};
+ return{g,u:n=>u[n]??(u[n]=g.getUniformLocation(p,n)),
+  tex(i,n,up){const t=g.createTexture();g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t);
+   for(const[k,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);
+   g.uniform1i(this.u(n),i);return f=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t);f(g)}},
+  draw(w,h){g.viewport(0,0,cv.width,cv.height);g.uniform2f(this.u('R'),w,h);g.uniform1f(this.u('T'),T);g.uniform1f(this.u('K'),cv.height/h);g.drawArrays(g.TRIANGLES,0,3)}}}
+const safe=f=>{try{return f()}catch(e){console.error(e);return null}};
+
+/* ---------- distance field of some lettering, so colour can ring out from it ---------- */
+function edt1(f,n,o,s){const v=new Int32Array(n),z=new Float32Array(n+1),q=new Float32Array(n);let k=0;v[0]=0;z[0]=-1e20;z[1]=1e20;
+ for(let i=0;i<n;i++)q[i]=f[o+i*s];
+ for(let i=1;i<n;i++){let t;do{const r=v[k];t=(q[i]-q[r]+i*i-r*r)/(i-r)/2}while(t<=z[k]&&--k>-1);k++;v[k]=i;z[k]=t;z[k+1]=1e20}
+ for(let i=0,j=0;i<n;i++){while(z[j+1]<i)j++;const r=v[j];f[o+i*s]=q[r]+(i-r)**2}}
+function sdf(lines,w,h,box,font){const gw=Math.round(Math.min(1100,w)),s=gw/w,gh=Math.round(h*s),cv=document.createElement('canvas');cv.width=gw;cv.height=gh;
+ const c=cv.getContext('2d',{willReadFrequently:true});c.textAlign='center';c.fillStyle='#fff';
+ c.font=`200px ${font}`;const ms=lines.map(l=>c.measureText(l)),asc=Math.max(...ms.map(m=>m.actualBoundingBoxAscent)),des=Math.max(...ms.map(m=>m.actualBoundingBoxDescent));
+ const lh=(asc+des)*.98,W=Math.max(...ms.map(m=>m.actualBoundingBoxLeft+m.actualBoundingBoxRight)),H=lh*lines.length;
+ const f=Math.min(box.w/W,box.h/H)*s,x0=(box.x+box.w/2)*s,y0=(box.y+box.h/2)*s-H*f/2;
+ lines.forEach((l,i)=>{c.save();c.translate(x0,y0+(i*lh+asc)*f);c.scale(f,f);c.fillText(l,(ms[i].actualBoundingBoxLeft-ms[i].actualBoundingBoxRight)/2,0);c.restore()});
+ const d=c.getImageData(0,0,gw,gh).data,n=gw*gh,A=new Float32Array(n),B=new Float32Array(n);
+ for(let i=0;i<n;i++){const a=d[i*4+3]/255;if(a<=0){A[i]=1e20;B[i]=0}else if(a>=1){A[i]=0;B[i]=1e20}else{const e=.5-a;A[i]=e>0?e*e:0;B[i]=e<0?e*e:0}}
+ for(const g of[A,B]){for(let x=0;x<gw;x++)edt1(g,gh,x,gw);for(let y=0;y<gh;y++)edt1(g,gw,y*gw,1)}
+ for(let i=0;i<n;i++)A[i]=(Math.sqrt(A[i])-Math.sqrt(B[i]))/s;return{data:A,w:gw,h:gh}}
+
+/* ---------- 1. the name ---------- */
+function hero(){const cv=$('#c-hero'),sec=$('#top'),pool=$('.pool');
+ const G=safe(()=>GL(cv,`uniform sampler2D A,B;uniform vec2 M;uniform float m,P,mr;
+vec3 pal(float i){i=mod(i,6.);return i<1.?vec3(1,.176,.53):i<2.?vec3(1,.415,.075):i<3.?vec3(1,.76,.1):i<4.?vec3(.247,.878,.773):i<5.?vec3(.1,.09,.9):vec3(.02,.0,.03);}
+float F(vec2 q){return mix(texture(A,q/R).r,texture(B,q/R).r,m);}
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y*K-gl_FragCoord.y)/K;float u=min(R.x,R.y*1.3)/1000.;u=max(u,.5);
+ vec2 q=p+u*vec2(9.*sin(p.y/(64.*u)+T*1.1)+6.*sin(p.y/(29.*u)-T*.7),12.*sin(p.x/(120.*u)-T*.8)+5.*sin(p.x/(47.*u)+T*1.3));
+ float d=F(q),rr=clamp(d*.55,1.1,90.*u),sm=0.;
+ for(int i=0;i<12;i++){float a=float(i)*.5236;sm+=F(q+rr*(i%2==0?1.:.55)*vec2(cos(a),sin(a)));}d=mix(d,sm/12.,.85);
+ d=smin(d,length(p-M)-mr,90.*u);
+ float wave=18.*u*sin(p.x/(130.*u)+T*.6)+11.*u*sin(p.x/(61.*u)-T*.9);
+ float pd=P+wave-p.y;
+ float w=smoothstep(0.,260.*u,d);
+ float e=d+w*u*(46.*sin(p.x/(150.*u)+T*.35+2.*sin(p.y/(170.*u)))+38.*sin(p.y/(110.*u)-T*.3+1.7*sin(p.x/(210.*u)+T*.2)));
+ e=smin(e,pd*1.15,130.*u);
+ float ol=11.*u;
+ float f=pow(max(e-ol,0.)/(31.*u),.9)-T*.42;
+ float aa=fwidth(f)*.75,fr=fract(f),i=floor(f);
+ vec3 c=mix(pal(i-1.),pal(i),smoothstep(0.,aa,fr));
+ float ln=min(fr,1.-fr)/max(fwidth(f),1e-4);c*=smoothstep(.8*K,1.8*K,ln);
+ float a=.7/K;
+ c*=smoothstep(ol-a,ol+a,min(d,pd+ol*.3));
+ c=mix(c,vec3(.965,.937,.875),1.-smoothstep(-a,a,d));
+ c*=smoothstep(-a,a,pd);
+ o=vec4(c,1);}`));
+ if(!G){document.documentElement.classList.add('nogl');return}
+ const g=G.g,upA=G.tex(0,'A',0),upB=G.tex(1,'B',0);let w,h,P,m=0,goal=0,next=T+5,mx=0,my=0;
+ const put=d=>g=>g.texImage2D(g.TEXTURE_2D,0,g.R16F,d.w,d.h,0,g.RED,g.FLOAT,d.data);
+ const s=scene(sec,{size(){[w,h]=fit(cv);P=pool.offsetTop-Math.min(46,h*.05);const tall=w/P<1.25,pad=w*.045;
+   const box={x:pad,y:P*(tall?.07:.1),w:w-pad*2,h:P*(tall?.82:.78)};
+   g.pixelStorei(g.UNPACK_ALIGNMENT,1);
+   upA(put(sdf(tall?['MAY','ANK']:['MAYANK'],w,h,box,'Modak')));upB(put(sdf(['मयंक'],w,h,box,'Modak')));mx=mx||w*.8;my=my||P*.8},
+  draw(dt){if(T>next){goal=1-goal;next=T+(goal?4:8)}if(calm)m=goal;else m+=Math.sign(goal-m)*Math.min(dt/1.5,Math.abs(goal-m));
+   const u=Math.max(.5,Math.min(w,h*1.3)/1000),l=local(sec);const tx=l.in?l.x:w*(.5+.43*Math.sin(T*.31)),ty=l.in?Math.min(l.y,P):P*(.52+.44*Math.sin(T*.47+1));
+   const k=l.in?.16:.03;mx+=(tx-mx)*k;my+=(ty-my)*k;
+   g.uniform1f(G.u('m'),ease(m));g.uniform1f(G.u('P'),P);g.uniform1f(G.u('mr'),(30+5*Math.sin(T*2))*u);g.uniform2f(G.u('M'),mx,my);G.draw(w,h)}});
+ sec.addEventListener('click',e=>{if(!e.target.closest('a')){goal=1-goal;next=T+7;dirty=true}});s.size()}
+
+/* ---------- 2. the watchers ---------- */
+function eyes(){const sec=$('#work'),mc=$('#c-melt'),ec=$('#c-eyes'),c=ec.getContext('2d'),N=34;let w,h,E=[],box,sig=null,nextSig=T+1.5,look={x:0,y:0};
+ const G=safe(()=>GL(mc,`uniform vec3 E[${N}];uniform vec4 B;
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y*K-gl_FragCoord.y)/K;
+ vec2 q=p+vec2(13.*sin(p.y/54.+T*.5)+9.*sin(p.y/23.-T*.4),12.*sin(p.x/61.-T*.45)+7.*sin(p.x/27.+T*.5));
+ float s=0.;for(int i=0;i<${N};i++){vec3 e=E[i];if(e.z>0.)s+=exp(-(length((q-e.xy)*vec2(.82,1.1))-e.z*1.12)*.045);}
+ vec2 b=abs(q-B.xy)-B.zw+40.;s+=exp(-(length(max(b,0.))+min(max(b.x,b.y),0.)-40.)*.045);
+ float d=-log(s)/.045;float f=d/46.-T*.07;
+ float v=abs(fract(f)-.5)-.17-.06*sin(p.x/140.+p.y/90.+T*.2);
+ float ink=smoothstep(-1.,1.,v/max(fwidth(v),1e-5))*smoothstep(4.,7.,d);
+ o=vec4(mix(vec3(.102,.09,.902),vec3(.94,.933,.988),ink),1);}`));
+ function size(){[w,h]=fit(ec);fit(mc);const b=sec.querySelector('.box'),sr=sec.getBoundingClientRect(),r=b.getBoundingClientRect();box={x:r.left-sr.left,y:r.top-sr.top,w:r.width,h:r.height};
+  seed=77;E=[];const k=cl(w/1300,.62,1.1);for(let t=0;t<2600&&E.length<N;t++){const r=(t<160?rnd()*34+48:rnd()*26+22)*k,x=rnd()*w,y=120+rnd()*(h-130);
+   const dx=Math.max(box.x-x,0,x-box.x-box.w),dy=Math.max(box.y-y,0,y-box.y-box.h);if(Math.hypot(dx,dy)<r*1.25+14)continue;
+   if(E.some(e=>Math.hypot(e.x-x,e.y-y)<(e.r+r)*1.25+8))continue;E.push({x,y,r,a:(rnd()-.5)*1,bl:rnd()*7,lx:0,ly:0,st:E.length%3})}}
+ function move(x,y){if(x===undefined){for(let i=0;i<60;i++){x=40+Math.random()*(w-80);y=170+Math.random()*(h-220);if(x<box.x-20||x>box.x+box.w+30||y>box.y+box.h+30)break}}sig={x,y,t:T};nextSig=T+4.5;dirty=true}
+ function draw(){if(G){const f=new Float32Array(N*3);E.forEach((e,i)=>f.set([e.x,e.y,e.r],i*3));G.g.uniform3fv(G.u('E'),f);G.g.uniform4f(G.u('B'),box.x+box.w/2,box.y+box.h/2,box.w/2+26,box.h/2+22);G.draw(w,h)}
+  if(T>nextSig&&!calm)move();const l=local(sec),age=sig?T-sig.t:9;const tg=age<2.1||(!l.in&&sig)?sig:l.in?l:{x:w/2,y:h/2};
+  c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,w,h);const inkc='#f0eefc',bg='#1a17e6';
+  for(const e of E){const dx=tg.x-e.x,dy=tg.y-e.y,D=Math.hypot(dx,dy)||1,m=e.r*.4*Math.min(1,D/90),k=calm?1:.2;
+   e.lx+=(dx/D*m-e.lx)*k;e.ly+=(dy/D*m*.62-e.ly)*k;
+   const b=(T+e.bl)%6.3,op=b<.26?Math.abs(b-.13)/.13:1,wide=age<.9?1.16:1,H=e.r*.98*op*wide;
+   c.save();c.translate(e.x,e.y);c.rotate(e.a);const ca=Math.cos(-e.a),sa=Math.sin(-e.a),lx=e.lx*ca-e.ly*sa,ly=e.lx*sa+e.ly*ca;
+   c.beginPath();c.moveTo(-e.r*1.18,0);c.quadraticCurveTo(0,-H*1.45,e.r*1.18,0);c.quadraticCurveTo(0,H*1.45,-e.r*1.18,0);c.closePath();
+   c.fillStyle=e.st===1?inkc:bg;c.fill();c.save();c.clip();
+   const I=e.st===1?bg:inkc,O=e.st===1?inkc:bg,R=e.r*.56;c.beginPath();c.arc(lx,ly,R,0,TAU);c.fillStyle=I;c.fill();
+   if(e.st===2){c.strokeStyle=O;c.lineWidth=e.r*.05;for(let i=0;i<18;i++){const a=i/18*TAU;c.beginPath();c.moveTo(lx+Math.cos(a)*R*.55,ly+Math.sin(a)*R*.55);c.lineTo(lx+Math.cos(a)*R*.88,ly+Math.sin(a)*R*.88);c.stroke()}}
+   c.beginPath();c.arc(lx*1.08,ly*1.08,R*(age<.9?.34:.48),0,TAU);c.fillStyle=O;c.fill();c.beginPath();c.arc(lx*1.08-R*.14,ly*1.08-R*.16,R*.13,0,TAU);c.fillStyle=I;c.fill();c.restore();
+   c.lineWidth=e.r*.13;c.lineJoin='round';c.strokeStyle=e.st===1?bg:inkc;c.stroke();c.restore()}
+  if(sig){const s=calm?1:1+.5*Math.exp(-age*5)*Math.cos(age*18)-Math.exp(-age*14),r=17;c.save();c.translate(sig.x,sig.y);c.scale(s,s);c.beginPath();
+   for(let i=0;i<=48;i++){const a=i/48*TAU,q=r*(1+.24*Math.sin(a*6+T*3));c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}c.fillStyle=C.pink;c.strokeStyle='#000';c.lineWidth=5;c.stroke();c.fill();c.restore()}}
+ scene(sec,{size,draw});sec.addEventListener('click',e=>{if(e.target.closest('a'))return;const r=sec.getBoundingClientRect();move(e.clientX-r.left,e.clientY-r.top)});size()}
+
+/* ---------- 3. agents in orbit ---------- */
+const AG=[['Planner','Turns the mission into an engineering plan and a graph of tasks.'],['Coder','Writes the change inside its own git worktree.'],['Debugger','Steps in when the code breaks.'],['Tester','Runs the tests against the change.'],['Verifier','Checks the diff, the scope and leaked secrets independently.'],['Security reviewer','Looks for what an attacker would look for.'],['Code reviewer','Reads the change before a person has to.'],['You','Approve the merge. Nothing ships without a human.']];
+function aura(){const st=$('#stage'),cv=$('#c-aura'),cap=$('#cap'),c=cv.getContext('2d');let w,h,sun,R,pr,P=[],cur=0,pos=0,hold=0;
+ const B=AG.map(([n],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span>${n}</span>`;b.setAttribute('aria-label',n);b.onclick=()=>{pick(i);hold=T+6;pos=i};b.onpointerenter=e=>{if(e.pointerType==='mouse'){pick(i);hold=T+3;pos=i}};st.append(b);return b});
+ function pick(i){cur=i;cap.innerHTML=`<b>${AG[i][0]}</b>${AG[i][1]}`;B.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));dirty=true}
+ const off=(r,f)=>{const o=document.createElement('canvas');o.width=o.height=Math.ceil(r*2*DPR);const x=o.getContext('2d');x.scale(DPR,DPR);x.translate(r,r);x.lineCap=x.lineJoin='round';f(x,r);return o};
+ const rep=(x,n,f)=>{for(let i=0;i<n;i++){x.save();x.rotate(i/n*TAU);f(i);x.restore()}},circ=(x,X,Y,r)=>{x.beginPath();x.arc(X,Y,r,0,TAU)};
+ function mandala(x,r){const A='#ffa012',B2=C.sun,F=C.pink;
+  x.fillStyle=F;rep(x,26,()=>{circ(x,0,-r*.915,r*.083);x.fill()});
+  x.strokeStyle='#000';x.lineWidth=r*.008;rep(x,26,()=>{for(const q of[.06,.038,.018]){circ(x,0,-r*.915,r*q);x.stroke()}});
+  x.fillStyle='#000';circ(x,0,0,r*.9);x.fill();x.fillStyle=A;circ(x,0,0,r*.885);x.fill();
+  x.fillStyle='#000';rep(x,78,()=>{x.beginPath();x.moveTo(-r*.026,-r*.865);x.lineTo(r*.026,-r*.865);x.lineTo(0,-r*.815);x.fill()});
+  circ(x,0,0,r*.8);x.fill();x.fillStyle=B2;rep(x,40,()=>{x.beginPath();x.moveTo(0,-r*.785);x.quadraticCurveTo(r*.06,-r*.7,0,-r*.62);x.quadraticCurveTo(-r*.06,-r*.7,0,-r*.785);x.fill()});
+  x.fillStyle='#000';rep(x,40,()=>{circ(x,0,-r*.7,r*.012);x.fill()});x.fillStyle=F;rep(x,40,()=>{x.save();x.rotate(TAU/80);circ(x,0,-r*.765,r*.012);x.fill();circ(x,0,-r*.64,r*.01);x.fill();x.restore()});
+  x.fillStyle=A;circ(x,0,0,r*.605);x.fill();x.strokeStyle='#000';x.lineWidth=r*.013;rep(x,56,()=>{x.beginPath();x.moveTo(-r*.026,-r*.505);x.lineTo(0,-r*.535);x.lineTo(r*.026,-r*.505);x.moveTo(-r*.026,-r*.545);x.lineTo(0,-r*.575);x.lineTo(r*.026,-r*.545);x.stroke()});
+  x.fillStyle=F;circ(x,0,0,r*.49);x.fill();x.fillStyle='#000';circ(x,0,0,r*.478);x.fill();x.fillStyle=B2;rep(x,64,()=>{circ(x,0,-r*.455,r*.011);x.fill()})}
+ const pat=[(x,r)=>{x.lineWidth=r*.05;rep(x,12,()=>{circ(x,0,-r*.42,r*.42);x.stroke()})},
+  (x,r)=>{x.lineWidth=r*.1;for(const q of[.15,.36,.57,.78]){x.beginPath();for(let i=0;i<=90;i++){const a=i/90*TAU,z=r*q*(1+.09*Math.sin(a*9));x.lineTo(Math.cos(a)*z,Math.sin(a)*z)}x.stroke()}},
+  (x,r)=>{x.lineWidth=r*.09;rep(x,14,()=>{x.beginPath();x.moveTo(0,-r*.16);x.quadraticCurveTo(r*.42,-r*.45,r*.1,-r*.88);x.stroke()})},
+  (x,r)=>{for(let k=1;k<6;k++)rep(x,k*6,()=>{circ(x,0,-r*k*.165,r*.028*Math.sqrt(k)+r*.01);x.fill()});circ(x,0,0,r*.09);x.fill()},
+  (x,r)=>{x.beginPath();x.moveTo(-r*.8,0);x.quadraticCurveTo(0,-r*.95,r*.8,0);x.quadraticCurveTo(0,r*.95,-r*.8,0);x.lineWidth=r*.09;x.stroke();circ(x,0,0,r*.34);x.stroke();circ(x,0,0,r*.14);x.fill();rep(x,20,()=>{x.beginPath();x.moveTo(0,-r*.76);x.lineTo(0,-r*.9);x.stroke()})},
+  (x,r)=>{rep(x,8,()=>{x.beginPath();x.moveTo(0,-r*.88);x.lineTo(r*.17,-r*.4);x.lineTo(0,-r*.12);x.lineTo(-r*.17,-r*.4);x.fill()});rep(x,8,()=>{x.save();x.rotate(TAU/16);circ(x,0,-r*.72,r*.09);x.fill();x.restore()})},
+  (x,r)=>{x.lineWidth=r*.08;rep(x,6,()=>{for(const q of[.3,.52,.74]){x.beginPath();x.moveTo(-r*q*.5,-r*q*.95);x.lineTo(0,-r*q*1.18);x.lineTo(r*q*.5,-r*q*.95);x.stroke()}});circ(x,0,0,r*.14);x.fill()},
+  (x,r)=>{x.lineWidth=r*.11;circ(x,0,0,r*.62);x.stroke();circ(x,-r*.22,-r*.12,r*.08);x.fill();circ(x,r*.22,-r*.12,r*.08);x.fill();x.beginPath();x.arc(0,r*.04,r*.32,.25,Math.PI-.25);x.stroke()}];
+ const col=[C.pink,C.aqua,C.red,C.sun,'#6f6bff',C.tang,'#35d16a',C.bone];
+ function at(t){const a=Math.PI*(1-(.055+t/7*.89)),rx=w>860?Math.min(w*.445,760):w*.41;return{x:w/2+Math.cos(a)*rx,y:h*1.02-Math.sin(a)*h*.83}}
+ function size(){[w,h]=fit(cv);R=w>860?h*.6:Math.min(h*.52,w*.31);pr=w>860?h*.068:Math.min(25,w*.062);sun=off(R,mandala);
+  P=pat.map((f,i)=>({o:off(pr+2,(x,r)=>{r=pr;circ(x,0,0,r);x.fillStyle=col[i];x.fill();x.fillStyle=x.strokeStyle='#000';x.save();circ(x,0,0,r*.93);x.clip();f(x,r);x.restore()}),s:1}));
+  B.forEach((b,i)=>{const p=at(i);b.style.cssText=`left:${p.x}px;top:${p.y}px;width:${Math.max(44,pr*2.1)}px;height:${Math.max(44,pr*2.1)}px`})}
+ function draw(dt){if(T>hold){pos+=dt*.42;if(pos>7.6)pos=0;const n=Math.min(7,Math.round(pos));if(n!==cur)pick(n)}
+  c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,w,h);
+  c.fillStyle=C.bone;seed=5;for(let i=0;i<90;i++){const x=rnd()*w,y=rnd()*h,z=.5+rnd()*1.1;circ(c,x,y,z*(.7+.5*Math.sin(T*1.5+i)));c.fill()}
+  c.fillStyle=C.tang;for(let i=-2;i<=90;i++){const p=at(i/90*7.4-.2);circ(c,p.x,p.y,1.5);c.fill()}
+  for(const k of[.69,.94])for(let i=0;i<=120;i++){const a=i/120*Math.PI;circ(c,w/2+Math.cos(a)*w*(k>.8?.56:.37),h*1.02-Math.sin(a)*h*k,1.1);c.fill()}
+  const sr=R*(1+.012*Math.sin(T*1.7));c.save();c.translate(w/2,h*1.02);c.rotate(T*.07);c.drawImage(sun,-sr,-sr,sr*2,sr*2);c.restore();
+  const t=Math.min(pos,7);for(let i=16;i>=0;i--){const q=t-i*.035;if(q<0)continue;const p=at(q);circ(c,p.x,p.y,pr*.98*(1-i/17));c.fillStyle=i?[C.pink,C.tang,C.sun,C.aqua][i%4]:C.bone;c.fill()}
+  P.forEach((p,i)=>{const q=at(i),g=i===cur?1.16:1;p.s+=(g-p.s)*(calm?1:.15);c.save();c.translate(q.x,q.y);circ(c,0,0,pr*p.s*1.08);c.fillStyle='#000';c.fill();c.rotate(i===7||i===4?Math.sin(T+i)*.12:T*(i%2?-.35:.35));const z=(pr+2)*p.s;c.drawImage(p.o,-z,-z,z*2,z*2);c.restore();
+   for(let k=0;k<44;k++){const a=k/44*TAU+T*.1;circ(c,q.x+Math.cos(a)*pr*p.s*1.2,q.y+Math.sin(a)*pr*p.s*1.2,1.2);c.fillStyle=i===cur?C.sun:col[i];c.fill()}})}
+ pick(0);scene(st,{size,draw});size()}
+
+/* ---------- 4. the head, in slices ---------- */
+const SL=[['Agents and AI','Multi-agent orchestration, context retrieval, OpenAI API, prompt evaluation'],['Automation','Web scraping, Playwright, lead pipelines, Gmail API and OAuth'],['Back end','Python, FastAPI, Flask, PostgreSQL, SQLAlchemy, Redis'],['Front end','TypeScript, JavaScript, React, Tailwind, HTML and CSS'],['Shipping it','Docker, GitHub Actions, Pytest, Prometheus']];
+function head(){const cv=$('#c-head'),c=cv.getContext('2d'),ul=$('#slabs');let w,h,cur=0,auto=T+3;const off=[0,0,0,0,0];
+ const B=SL.map(([t,d],i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=`<b>${t}</b>${d}`;b.onclick=()=>{pick(i);auto=T+9};b.onpointerenter=e=>{if(e.pointerType==='mouse')b.onclick()};li.append(b);ul.append(li);return b});
+ function pick(i){cur=i;B.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));dirty=true}
+ const key=[[0,.02],[.02,.15],[.06,.25],[.12,.33],[.2,.385],[.32,.415],[.44,.41],[.5,.395],[.6,.365],[.7,.315],[.78,.25],[.84,.185],[.875,.165],[.93,.165],[1,.19]];
+ const hw=y=>{if(y<.3)return .415*Math.sqrt(Math.max(0,1-((.3-y)/.3)**2));if(y>1)y=1;for(let i=1;i<key.length;i++)if(y<=key[i][0]){const a=key[i-1],b=key[i];const z=key[i-2]||a,n=key[i+1]||b,t=(y-a[0])/(b[0]-a[0]),D=b[0]-a[0],m0=(b[1]-z[1])/(b[0]-z[0]||1)*D,m1=(n[1]-a[1])/(n[0]-a[0]||1)*D,t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*a[1]+(t3-2*t2+t)*m0+(3*t2-2*t3)*b[1]+(t3-t2)*m1}return .19};
+ const cut=[0,.19,.37,.535,.685,1],tilt=.2,rings=[C.pink,C.tang,C.sun,C.aqua,C.blue,C.red];
+ function draw(){if(T>auto&&!calm){pick((cur+1)%5);auto=T+3}
+  c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,w,h);const r=cv.getBoundingClientRect(),pg=ease(cl((innerHeight-r.top-h*.25)/(innerHeight*.6)));
+  const s=Math.min(w*.9,h*.76),gap=lerp(.004,.066,pg)*s,tot=s+gap*4,cx=w/2,y00=(h-tot)/2;c.lineJoin=c.lineCap='round';const lw=Math.max(3,s*.0085);
+  for(let i=4;i>=0;i--){const a=cut[i],b=cut[i+1],tx=pg*((i===cur?.085:0)*(i%2?1:-1)+.022*Math.sin(T*1.1+i*1.4))*s;off[i]+=(tx-off[i])*(calm?1:.1);
+   const X=cx+off[i],Y=y00+a*s+i*gap+Math.sin(T*.9+i)*s*.005*pg,yy=y=>Y+(y-a)*s,ra=hw(a)*s,rb=hw(b)*s;
+   const side=()=>{c.beginPath();c.ellipse(X,yy(a),ra,ra*tilt,0,Math.PI,0,true);for(let y=a;y<=b;y+=.005)c.lineTo(X+hw(y)*s,yy(y));c.ellipse(X,yy(b),rb,rb*tilt,0,0,Math.PI);for(let y=b;y>=a;y-=.005)c.lineTo(X-hw(y)*s,yy(y));c.closePath()};
+   side();c.fillStyle='#000';c.fill();c.save();c.clip();
+   c.fillStyle=i===cur?C.pink:'#fffaf0';side();c.fill();
+   const px=(x,y)=>[X+x*s,yy(y)+Math.sqrt(Math.max(0,1-(x/Math.max(hw(y),.01))**2))*hw(y)*tilt*s];
+   const curve=(pts,o={})=>{c.beginPath();pts.forEach((p,j)=>{const q=px(...p);j?c.lineTo(...q):c.moveTo(...q)});if(o.f){c.fillStyle=o.f;c.fill()}if(o.w){c.strokeStyle='#000';c.lineWidth=o.w*s;c.stroke()}};
+   const arc=(x0,x1,y,d,n=24,e=1)=>[...Array(n+1)].map((_,k)=>{const t=k/n;return[lerp(x0,x1,t),y+d*Math.pow(Math.sin(Math.PI*t),e)]});
+   /* shade: hatching down the right side */
+   c.strokeStyle='#000';c.lineWidth=s*.005;for(let y=a-.1;y<b+.02;y+=.0155){const W=hw(cl(y,.02,1)),L=.055+.03*Math.sin(y*19);const p=px(W*.995,y),q=px(W-L,y+.012);c.beginPath();c.moveTo(...p);c.lineTo(...q);c.stroke()}
+   for(const m of[-1,1]){
+    curve([...arc(m*.055,m*.27,.365,-.045),...arc(m*.27,m*.055,.352,-.062)],{f:'#000'});
+    const e0=arc(m*.07,m*.255,.43,.032);curve([...e0,...arc(m*.255,m*.07,.43,-.034)],{f:C.aqua,w:.006});curve(e0,{w:.014});
+    for(let k=1;k<7;k++){const q=e0[k*4-1];curve([[q[0],q[1]],[q[0]+m*(k-3)*.006,q[1]+.026]],{w:.007})}
+    curve(arc(m*.08,m*.25,.5,.018),{w:.005});
+    curve([[m*.03,.4],[m*.026,.5],[m*.052,.575],[m*.06,.597],[m*.045,.612],[m*.02,.606]],{w:.009})}
+   const U=[...arc(-.125,0,.742,-.026,12,.8),...arc(0,.125,.742,-.026,12,.8)];curve([...U,...arc(.125,-.125,.742,.012)],{f:'#000'});curve([...arc(-.125,.125,.744,.012),...arc(.125,-.125,.744,.056)],{f:C.red,w:.007});
+   c.restore();side();c.strokeStyle='#000';c.lineWidth=lw;c.stroke();
+   if(i){const n=9;c.save();c.beginPath();c.ellipse(X,yy(a),ra,ra*tilt,0,0,TAU);c.fillStyle='#000';c.fill();c.clip();const sh=(T*.35+i*.7)%1;
+     for(let k=-1;k<n;k++){const f=1-(k+sh)/n;if(f<=0||f>1.12)continue;const id=((Math.floor(T*.35+i*.7)-k)%6+12)%6;c.beginPath();for(let q=0;q<=60;q++){const t=q/60*TAU,z=f*(1+.1*(1-f)*Math.sin(t*5+i*2+T*.6)+.05*Math.sin(t*3-T*.5));c.lineTo(X+Math.cos(t)*ra*z,yy(a)+Math.sin(t)*ra*tilt*z)}c.closePath();c.fillStyle=rings[id];c.fill();c.strokeStyle='#000';c.lineWidth=lw*.45;c.stroke()}
+     c.restore();c.beginPath();c.ellipse(X,yy(a),ra,ra*tilt,0,0,TAU);c.lineWidth=lw;c.strokeStyle='#000';c.stroke()}}}
+ pick(0);scene(cv,{size(){[w,h]=fit(cv)},draw});[w,h]=fit(cv)}
+
+/* ---------- 5. slit-scan type ---------- */
+function smear(){const sec=$('#experience'),cv=$('#c-smear'),hs=$$('.jobs h3');
+ const G=safe(()=>GL(cv,`uniform sampler2D A;uniform float X,W,my,Z;
+float t(vec2 p){return texture(A,p/R).r;}
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y*K-gl_FragCoord.y)/K;float k=max(X-p.x,0.),n=k/X;
+ float near=exp(-pow((p.y-my)/170.,2.));
+ float am=smoothstep(0.,.45,n)*(26.+34.*n)*Z*(1.+.9*near);
+ float y=p.y+am*(sin(k/(58.*Z)-T*1.05+p.y*.0021)+.55*sin(k/(27.*Z)-T*1.7+p.y*.005));
+ float x=p.x>X?p.x:X+W*.5*(1.-cos(k/(88.*Z)))*(.75+.25*sin(T*.4+p.y*.01));
+ y+=p.x>X?near*1.5*sin(p.x/16.+T*4.):0.;
+ float f=4.6*Z,a=0.,b=0.,c=0.;
+ for(int i=-2;i<3;i++){float j=float(i)*1.5*Z;a+=t(vec2(x,y+f+j));b+=t(vec2(x,y+j));c+=t(vec2(x,y-f+j));}a/=5.;b/=5.;c/=5.;
+ vec3 v=a*(1.-b)*vec3(.08,.16,1.)+a*b*(1.-c)*vec3(.2,.85,1.)+a*b*c*vec3(1.,.176,.53)+(1.-a)*b*c*vec3(1.,.78,.1)+c*(1.-b)*(1.-a)*vec3(1.,.2,.06)+b*(1.-a)*(1.-c)*vec3(1.);
+ float glow=0.;for(int i=-3;i<4;i++)glow+=t(vec2(x,y+float(i)*9.*Z));v+=vec3(.02,.03,.16)*glow*.3;
+ v*=.86+.14*step(.34,fract(p.y/3.));v*=1.-.55*smoothstep(.55,1.,n)*0.;
+ o=vec4(v,1);}`));if(!G)return;const up=G.tex(0,'A');let w,h,X=100,W=100;
+ function size(){[w,h]=fit(cv);const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const c=o.getContext('2d');c.scale(DPR,DPR);c.fillStyle='#000';c.fillRect(0,0,w,h);c.fillStyle='#fff';const s=sec.getBoundingClientRect();let mw=1e9;
+  for(const e of hs){const r=e.getBoundingClientRect(),q=getComputedStyle(e);c.font=`${q.fontSize} Modak`;X=r.left-s.left;const m=c.measureText(e.textContent);mw=Math.min(mw,m.width);c.fillText(e.textContent,X+m.actualBoundingBoxLeft,r.bottom-s.top-r.height*.2)}W=mw*.55;
+  up(g=>g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,o))}
+ let my=-999;scene(sec,{size,draw(){const l=local(sec);my+=((l.in?l.y:-999)-my)*.12;G.g.uniform1f(G.u('X'),X);G.g.uniform1f(G.u('W'),W);G.g.uniform1f(G.u('my'),my);G.g.uniform1f(G.u('Z'),cl(w/1200,.55,1.1));G.draw(w,h)}});size()}
+
+/* ---------- 6. prize mushrooms ---------- */
+function shrooms(){const sv=$('#shrooms'),S='stroke="#000" stroke-linejoin="round" stroke-linecap="round"';
+ const one=(x,hh,W,cap,stem,txt,lean,d)=>{const y=-hh,D=W*.58,st=W*.13,l=lean;
+  const dome=`M${l-W/2} ${y} C${l-W*.52} ${y-D*.75} ${l-W*.22} ${y-D*1.12} ${l} ${y-D*1.12} S${l+W*.52} ${y-D*.75} ${l+W/2} ${y}`;
+  const under=`C${l+W*.4} ${y+W*.15} ${l-W*.4} ${y+W*.15} ${l-W/2} ${y}Z`;let g='';
+  for(let i=-7;i<=7;i++){const a=i/7.6;g+=`M${l+a*st*.9} ${y+W*.03} Q${l+a*W*.3} ${y+W*.05} ${l+a*W*.49} ${y+W*.112*(1-a*a)} `}
+  const stemP=`M${l-st} ${y+W*.05} C${l-st*.7} ${y+hh*.5} ${-st*1.1} ${-hh*.3} ${-st*1.7} 6 L${st*1.7} 6 C${st*1.3} ${-hh*.3} ${l+st*.9} ${y+hh*.5} ${l+st} ${y+W*.05}Z`;
+  let sp='';for(const[a,b,r]of txt?[[-.36,.22,.05],[.37,.24,.06],[-.2,.84,.07],[.13,.93,.05],[.27,.74,.045],[0,.14,.04]]:[[-.25,.35,.09],[.2,.55,.12],[.33,.2,.07],[-.08,.85,.07]])sp+=`<ellipse cx="${l+a*W}" cy="${y-b*D}" rx="${r*W}" ry="${r*W*.8}" fill="#f6efdf" ${S} stroke-width="4"/>`;
+  let hat='';for(let i=0;i<Math.floor(hh/13);i++)hat+=`M${st*(1.25-i*13/hh*.5)+l*i*13/hh-4} ${-i*13-8} l${-st*.5} 5 `;
+  return `<g transform="translate(${x} 640)"><g class="sh" style="transition-delay:${d}s"><g class="sway" style="animation-delay:${-d*9}s"><path d="${stemP}" fill="${stem}" ${S} stroke-width="6"/><path d="${hat}" fill="none" ${S} stroke-width="3.5"/><path d="${dome} ${under}" fill="#ff9fc0" ${S} stroke-width="6"/><path d="${g}" fill="none" ${S} stroke-width="3"/><path d="${dome} Q${l} ${y+W*.06} ${l-W/2} ${y}Z" fill="${cap}" ${S} stroke-width="6"/>${sp}${txt?`<text x="${l}" y="${y-D*.34}" text-anchor="middle" font-family="Modak,Arial Black" font-size="${W*.232}" fill="#f6efdf" stroke="#000" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${txt}</text>`:''}</g></g></g>`};
+ /* prize stems: 390 and 260 tall, the same 3 to 2 as the money */
+ sv.innerHTML=one(330,120,90,C.blue,'#f6efdf','',-8,.5)+one(195,390,330,C.red,'#f6efdf','₹30,000',-6,0)+one(450,260,262,C.tang,C.sun,'₹20,000',14,.18)+one(60,110,104,C.sun,'#f6efdf','',-10,.4)+one(282,62,70,C.pink,'#f6efdf','',6,.6)+one(566,84,76,C.blue,'#f6efdf','',8,.7)+one(118,48,56,C.aqua,'#f6efdf','',-4,.8);
+ const grow=new IntersectionObserver(e=>{if(e[0].isIntersecting){sv.classList.add('up');grow.disconnect()}},{threshold:.25});grow.observe(sv)}
+
+/* ---------- 7. the mouth ---------- */
+function mouth(){const sec=$('#contact'),cv=$('#c-mouth'),box=$('#mouth'),c=cv.getContext('2d');let w,h,bw,bh,bx,by;let talk=0;
+ function size(){[w,h]=fit(cv);bw=box.offsetWidth;bh=box.offsetHeight;bx=box.offsetLeft+bw/2;by=box.offsetTop+bh/2}
+ function draw(){c.setTransform(DPR,0,0,DPR,0,0);c.fillStyle=C.sun;c.fillRect(0,0,w,h);const l=local(box),near=l.in?1:0;talk+=(near-talk)*.08;
+  const o=.985+.02*Math.sin(T*2.1)+talk*.022*Math.sin(T*13)*(.6+.4*Math.sin(T*5)),a=bw*.5+Math.min(90,w*.085),teeth=Math.min(46,bw*.085),H1=(bh/2+teeth*1.25)/.69*o,H2=(bh/2+teeth*1.2)/.69*o,lip=Math.min(84,w*.11);
+  const inner=()=>{c.beginPath();c.moveTo(-a,0);c.bezierCurveTo(-a*.72,-H1,a*.72,-H1,a,0);c.bezierCurveTo(a*.72,H2,-a*.72,H2,-a,0);c.closePath()};
+  const A=a+lip*.95,U=H1*.75+lip,D=H2*.75+lip*1.35;
+  const outer=(k=0)=>{const g=1+k/A,q=1+k/U,r=1+k/D;c.beginPath();c.moveTo(-A*g,0);c.bezierCurveTo(-A*.78*g,-U*.62*q,-A*.42*g,-U*1.16*q,-A*.17*g,-U*1.06*q);c.bezierCurveTo(-A*.08*g,-U*1.02*q,-A*.05*g,-U*.95*q,0,-U*.94*q);c.bezierCurveTo(A*.05*g,-U*.95*q,A*.08*g,-U*1.02*q,A*.17*g,-U*1.06*q);c.bezierCurveTo(A*.42*g,-U*1.16*q,A*.78*g,-U*.62*q,A*g,0);c.bezierCurveTo(A*.72*g,D*1.3*r,-A*.72*g,D*1.3*r,-A*g,0);c.closePath()};
+  c.save();c.translate(bx,by);c.lineJoin=c.lineCap='round';
+  const step=54,ph=(T*.55)%2,n=Math.ceil(Math.hypot(w,h)/2/step)+2,cs=[C.sun,C.tang];for(let i=n+(n%2);i>=-1;i--){const k=(i+ph)*step;if(k<0)continue;outer(k+5*Math.sin(T*3+i));c.fillStyle=cs[((i%2)+2)%2];c.fill()}
+  outer();c.fillStyle=C.pink;c.fill();c.strokeStyle='#000';c.lineWidth=8;c.stroke();
+  /* lip creases */
+  c.save();outer();c.clip();c.lineWidth=4;for(let i=-11;i<=11;i++){const t=i/11.6,e=Math.sqrt(1-t*t),L=lip*(.34+.22*Math.abs(Math.sin(i*2.3)));const x=t*a,y1=-H1*.75*Math.pow(e,1.25),y2=H2*.75*Math.pow(e,1.25);
+   c.beginPath();c.moveTo(x,y1-3);c.quadraticCurveTo(x*1.02,y1-L*.5,x*1.06,y1-L);c.moveTo(x,y2+3);c.quadraticCurveTo(x*1.02,y2+L*.6,x*1.05,y2+L*1.15);c.stroke()}
+  c.fillStyle='#fff';c.beginPath();c.ellipse(-a*.36,H2*.75+lip*.66,a*.12,lip*.1,.16,0,TAU);c.fill();c.beginPath();c.ellipse(-a*.19,H2*.75+lip*.8,a*.03,lip*.08,.1,0,TAU);c.fill();c.restore();
+  inner();c.fillStyle='#000';c.fill();c.save();inner();c.clip();
+  c.strokeStyle='#000';c.lineWidth=4;const N=12;for(let i=0;i<N;i++){const t=(i+.5-N/2)/(N/2),x=t*a*.9,W=a*1.8/N,e=Math.pow(1-t*t*.8,.9);const y1=-H1*.75*e,y2=H2*.75*e;
+   c.fillStyle='#fffaf0';c.beginPath();c.roundRect(x-W/2,y1-teeth,W,teeth*1.95+(Math.abs(i-5.5)<1?5:0),[0,0,W*.36,W*.36]);c.fill();c.stroke();
+   c.beginPath();c.roundRect(x-W/2,y2-teeth*.62,W,teeth*2,[W*.36,W*.36,0,0]);c.fill();c.stroke()}
+  c.restore();inner();c.strokeStyle='#000';c.lineWidth=8;c.stroke();c.restore()}
+ scene(sec,{size,draw});size();
+ const b=$('#copy');b.onclick=async()=>{try{await navigator.clipboard.writeText('kumarmayank3689@gmail.com');b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('.mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now press copy'}setTimeout(()=>b.textContent='Copy email',2200)}}
+
+/* ---------- melting edges between the scenes ---------- */
+function drips(){$$('.drip').forEach((sv,n)=>{let pts=[],w=0;const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('fill',sv.dataset.c);sv.append(p);
+ scene(sv,{size(){w=sv.clientWidth;seed=31+n*17;pts=[];let x=-30,up=true;while(x<w+60){pts.push([x,up?6+rnd()*16:45+rnd()*rnd()*130]);x+=up?16+rnd()*24:18+rnd()*52;up=!up}},
+  draw(){const r=sv.getBoundingClientRect(),k=ease(cl((innerHeight-r.top)/(innerHeight*.85)))*.85+.15;let d=`M-40 -2 L${pts[0][0]} ${pts[0][1]*k}`;
+   for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[x,y0]=pts[i],s=j=>1+.07*Math.sin(T*1.2+j*1.9),m=(x-a)*.5,y=y0*k*s(i),q=b*k*s(i-1);d+=` C${a+m} ${q} ${x-m} ${y} ${x} ${y}`}
+   p.setAttribute('d',d+` L${w+80} -2Z`)}})})}
+
+const boot=()=>{for(const f of[hero,eyes,aura,head,smear,shrooms,mouth,drips])safe(f);dirty=true;requestAnimationFrame(tick)};
+const fonts=Promise.all([document.fonts.load('80px Modak','MAYANK'),document.fonts.load('80px Modak','मयंक'),document.fonts.load('18px "Anek Latin"')]).catch(()=>{});
+Promise.race([fonts,new Promise(r=>setTimeout(r,3500))]).then(boot);
+document.fonts.ready.then(()=>setTimeout(()=>{for(const s of scenes)s.size&&s.size();dirty=true},300));
+}
+</script>
+</body>
+</html>
