@@ -5,6 +5,11 @@
 <title>Mayank Kumar, mostly unstable</title>
 <meta name="claude:search" content="Animated psychedelic portfolio site of an AI engineer and developer. Seven live poster scenes: a liquid name that melts between English and Hindi, a wall of watching eyes, a mandala solar system of coding agents, slit-scan type, an exploded head, growing mushrooms and a talking mouth. Visitors scroll, poke the art and find projects, experience and contact links.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mayank Kumar, AI engineer and developer in Greater Noida, India. I melt busywork into software that runs itself.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231a17e6'/%3E%3Cpath d='M3 16Q16 1 29 16Q16 31 3 16Z' fill='%23f6efdf'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff2d87'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Modak&display=swap">
 <style>
 :root{color-scheme:dark;--black:#000;--bone:#f6efdf;--pink:#ff2d87;--tang:#ff6a13;--sun:#ffc21a;--aqua:#3fe0c5;--blue:#1a17e6;--red:#e8201c;
@@ -221,7 +226,11 @@ const io=new IntersectionObserver(es=>{for(const e of es){const s=scenes.find(s=
 function scene(el,o){o.el=el;scenes.push(o);io.observe(el);const ro=new ResizeObserver(()=>{o.size&&o.size();dirty=true});ro.observe(el);return o}
 function local(el){const r=el.getBoundingClientRect();return{x:mouse.x-r.left,y:mouse.y-r.top,in:mouse.on&&mouse.y>=r.top&&mouse.y<=r.bottom}}
 function fit(cv){const w=cv.clientWidth,h=cv.clientHeight;cv.width=Math.max(1,w*DPR);cv.height=Math.max(1,h*DPR);return[w,h]}
-function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!calm)T+=dt;
+/* sharpness drops by itself on slower machines */
+let Q=1,slow=0,warm=0;const gls=[];
+function pace(ms){if(calm||ms>400||++warm<30)return;slow=slow*.94+ms*.06;if(slow>21&&Q>.45){Q*=.8;slow=16;warm=0;for(const g of gls)g.fit()}}
+function tick(now){if(now-last<11.5){requestAnimationFrame(tick);return}
+ pace(now-last);const dt=Math.min(.05,(now-last)/1000);last=now;if(!calm)T+=dt;
  if(!calm||dirty){dirty=false;for(const s of scenes)if(s.vis)s.draw(calm?0:dt)}requestAnimationFrame(tick)}
 addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true;dirty=true},{passive:true});
 addEventListener('pointerdown',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true;dirty=true},{passive:true});
@@ -232,7 +241,7 @@ function setCalm(v){calm=v;calmB.textContent=v?'Destabilise':'Stabilise';calmB.s
 calmB.onclick=()=>setCalm(!calm);setCalm(calm);
 
 /* ---------- shader helper ---------- */
-function GL(cv,frag){const g=cv.getContext('webgl2',{antialias:false,alpha:false});if(!g)return null;
+function GL(cv,frag,res=1){const g=cv.getContext('webgl2',{antialias:false,alpha:false});if(!g)return null;
  const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));return o};
  const p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,`#version 300 es
 void main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}`));
@@ -240,11 +249,13 @@ void main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-
 precision highp float;out vec4 o;uniform vec2 R;uniform float T,K;
 float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
 `+frag));g.linkProgram(p);g.useProgram(p);const u={};
- return{g,u:n=>u[n]??(u[n]=g.getUniformLocation(p,n)),
+ const me={g,fit(){const k=DPR*res*Q;cv.width=Math.max(1,cv.clientWidth*k);cv.height=Math.max(1,cv.clientHeight*k)},u:n=>u[n]??(u[n]=g.getUniformLocation(p,n)),
   tex(i,n,up){const t=g.createTexture();g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t);
    for(const[k,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);
    g.uniform1i(this.u(n),i);return f=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t);f(g)}},
-  draw(w,h){g.viewport(0,0,cv.width,cv.height);g.uniform2f(this.u('R'),w,h);g.uniform1f(this.u('T'),T);g.uniform1f(this.u('K'),cv.height/h);g.drawArrays(g.TRIANGLES,0,3)}}}
+  /* only the strip on screen gets shaded */
+  draw(w,h){const b=cv.getBoundingClientRect(),k=cv.height/h,y0=Math.max(0,-b.top-60),y1=Math.min(h,innerHeight-b.top+60);if(y1<=y0)return;
+   g.enable(g.SCISSOR_TEST);g.scissor(0,Math.floor((h-y1)*k),cv.width,Math.ceil((y1-y0)*k));g.viewport(0,0,cv.width,cv.height);g.uniform2f(this.u('R'),w,h);g.uniform1f(this.u('T'),T);g.uniform1f(this.u('K'),cv.height/h);g.drawArrays(g.TRIANGLES,0,3)}};gls.push(me);return me}
 const safe=f=>{try{return f()}catch(e){console.error(e);return null}};
 
 /* ---------- distance field of some lettering, so colour can ring out from it ---------- */
@@ -252,7 +263,7 @@ function edt1(f,n,o,s){const v=new Int32Array(n),z=new Float32Array(n+1),q=new F
  for(let i=0;i<n;i++)q[i]=f[o+i*s];
  for(let i=1;i<n;i++){let t;do{const r=v[k];t=(q[i]-q[r]+i*i-r*r)/(i-r)/2}while(t<=z[k]&&--k>-1);k++;v[k]=i;z[k]=t;z[k+1]=1e20}
  for(let i=0,j=0;i<n;i++){while(z[j+1]<i)j++;const r=v[j];f[o+i*s]=q[r]+(i-r)**2}}
-function sdf(lines,w,h,box,font){const gw=Math.round(Math.min(1100,w)),s=gw/w,gh=Math.round(h*s),cv=document.createElement('canvas');cv.width=gw;cv.height=gh;
+function sdf(lines,w,h,box,font){const gw=Math.round(Math.min(720,w)),s=gw/w,gh=Math.round(h*s),cv=document.createElement('canvas');cv.width=gw;cv.height=gh;
  const c=cv.getContext('2d',{willReadFrequently:true});c.textAlign='center';c.fillStyle='#fff';
  c.font=`200px ${font}`;const ms=lines.map(l=>c.measureText(l)),asc=Math.max(...ms.map(m=>m.actualBoundingBoxAscent)),des=Math.max(...ms.map(m=>m.actualBoundingBoxDescent));
  const lh=(asc+des)*.98,W=Math.max(...ms.map(m=>m.actualBoundingBoxLeft+m.actualBoundingBoxRight)),H=lh*lines.length;
@@ -267,12 +278,13 @@ function sdf(lines,w,h,box,font){const gw=Math.round(Math.min(1100,w)),s=gw/w,gh
 function hero(){const cv=$('#c-hero'),sec=$('#top'),pool=$('.pool');
  const G=safe(()=>GL(cv,`uniform sampler2D A,B;uniform vec2 M;uniform float m,P,mr;
 vec3 pal(float i){i=mod(i,6.);return i<1.?vec3(1,.176,.53):i<2.?vec3(1,.415,.075):i<3.?vec3(1,.76,.1):i<4.?vec3(.247,.878,.773):i<5.?vec3(.1,.09,.9):vec3(.02,.0,.03);}
-float F(vec2 q){return mix(texture(A,q/R).r,texture(B,q/R).r,m);}
+float F(vec2 q){return m<=0.?texture(A,q/R).r:m>=1.?texture(B,q/R).r:mix(texture(A,q/R).r,texture(B,q/R).r,m);}
 void main(){vec2 p=vec2(gl_FragCoord.x,R.y*K-gl_FragCoord.y)/K;float u=min(R.x,R.y*1.3)/1000.;u=max(u,.5);
+ if(p.y>P+34.*u){o=vec4(0,0,0,1);return;}
  vec2 q=p+u*vec2(9.*sin(p.y/(64.*u)+T*1.1)+6.*sin(p.y/(29.*u)-T*.7),12.*sin(p.x/(120.*u)-T*.8)+5.*sin(p.x/(47.*u)+T*1.3));
  float d=F(q),rr=clamp(d*.55,1.1,90.*u),sm=0.;
- for(int i=0;i<12;i++){float a=float(i)*.5236;sm+=F(q+rr*(i%2==0?1.:.55)*vec2(cos(a),sin(a)));}d=mix(d,sm/12.,.85);
- d=smin(d,length(p-M)-mr,90.*u);
+ for(int i=0;i<8;i++){float a=float(i)*.7854;sm+=F(q+rr*(i%2==0?1.:.55)*vec2(cos(a),sin(a)));}d=mix(d,sm/8.,.85);
+ d=smin(d,length(p-M)-mr,90.*u);if(d<-3.*u){o=vec4(.965,.937,.875,1);return;}
  float wave=18.*u*sin(p.x/(130.*u)+T*.6)+11.*u*sin(p.x/(61.*u)-T*.9);
  float pd=P+wave-p.y;
  float w=smoothstep(0.,260.*u,d);
@@ -289,17 +301,17 @@ void main(){vec2 p=vec2(gl_FragCoord.x,R.y*K-gl_FragCoord.y)/K;float u=min(R.x,R
  c*=smoothstep(-a,a,pd);
  o=vec4(c,1);}`));
  if(!G){document.documentElement.classList.add('nogl');return}
- const g=G.g,upA=G.tex(0,'A',0),upB=G.tex(1,'B',0);let w,h,P,m=0,goal=0,next=T+5,mx=0,my=0;
+ const g=G.g,upA=G.tex(0,'A',0),upB=G.tex(1,'B',0);let w,h,P,m=0,goal=0,next=T+5,mx=0,my=0,ready=false,later=0;
  const put=d=>g=>g.texImage2D(g.TEXTURE_2D,0,g.R16F,d.w,d.h,0,g.RED,g.FLOAT,d.data);
- const s=scene(sec,{size(){[w,h]=fit(cv);P=pool.offsetTop-Math.min(46,h*.05);const tall=w/P<1.25,pad=w*.045;
+ let key='';const s=scene(sec,{fresh(){key=''},size(){if(key===sec.clientWidth+'x'+sec.clientHeight+'x'+pool.offsetTop)return;key=sec.clientWidth+'x'+sec.clientHeight+'x'+pool.offsetTop;w=cv.clientWidth;h=cv.clientHeight;G.fit();P=pool.offsetTop-Math.min(46,h*.05);const tall=w/P<1.25,pad=w*.045;
    const box={x:pad,y:P*(tall?.07:.1),w:w-pad*2,h:P*(tall?.82:.78)};
    g.pixelStorei(g.UNPACK_ALIGNMENT,1);
-   upA(put(sdf(tall?['MAY','ANK']:['MAYANK'],w,h,box,'Modak')));upB(put(sdf(['मयंक'],w,h,box,'Modak')));mx=mx||w*.8;my=my||P*.8},
-  draw(dt){if(T>next){goal=1-goal;next=T+(goal?4:8)}if(calm)m=goal;else m+=Math.sign(goal-m)*Math.min(dt/1.5,Math.abs(goal-m));
+   upA(put(sdf(tall?['MAY','ANK']:['MAYANK'],w,h,box,'Modak')));ready=false;clearTimeout(later);later=setTimeout(()=>{g.pixelStorei(g.UNPACK_ALIGNMENT,1);upB(put(sdf(['मयंक'],w,h,box,'Modak')));ready=true;dirty=true},m>0?0:900);mx=mx||w*.8;my=my||P*.8},
+  draw(dt){if(T>next&&ready){goal=1-goal;next=T+(goal?4:8)}if(calm)m=goal;else m+=Math.sign(goal-m)*Math.min(dt/1.5,Math.abs(goal-m));
    const u=Math.max(.5,Math.min(w,h*1.3)/1000),l=local(sec);const tx=l.in?l.x:w*(.5+.43*Math.sin(T*.31)),ty=l.in?Math.min(l.y,P):P*(.52+.44*Math.sin(T*.47+1));
    const k=l.in?.16:.03;mx+=(tx-mx)*k;my+=(ty-my)*k;
    g.uniform1f(G.u('m'),ease(m));g.uniform1f(G.u('P'),P);g.uniform1f(G.u('mr'),(30+5*Math.sin(T*2))*u);g.uniform2f(G.u('M'),mx,my);G.draw(w,h)}});
- sec.addEventListener('click',e=>{if(!e.target.closest('a')){goal=1-goal;next=T+7;dirty=true}});s.size()}
+ sec.addEventListener('click',e=>{if(!e.target.closest('a')&&ready){goal=1-goal;next=T+7;dirty=true}});s.size()}
 
 /* ---------- 2. the watchers ---------- */
 function eyes(){const sec=$('#work'),mc=$('#c-melt'),ec=$('#c-eyes'),c=ec.getContext('2d'),N=34;let w,h,E=[],box,sig=null,nextSig=T+1.5,look={x:0,y:0};
@@ -311,8 +323,8 @@ void main(){vec2 p=vec2(gl_FragCoord.x,R.y*K-gl_FragCoord.y)/K;
  float d=-log(s)/.045;float f=d/46.-T*.07;
  float v=abs(fract(f)-.5)-.17-.06*sin(p.x/140.+p.y/90.+T*.2);
  float ink=smoothstep(-1.,1.,v/max(fwidth(v),1e-5))*smoothstep(4.,7.,d);
- o=vec4(mix(vec3(.102,.09,.902),vec3(.94,.933,.988),ink),1);}`));
- function size(){[w,h]=fit(ec);fit(mc);const b=sec.querySelector('.box'),sr=sec.getBoundingClientRect(),r=b.getBoundingClientRect();box={x:r.left-sr.left,y:r.top-sr.top,w:r.width,h:r.height};
+ o=vec4(mix(vec3(.102,.09,.902),vec3(.94,.933,.988),ink),1);}`,.9));
+ function size(){[w,h]=fit(ec);G&&G.fit();const b=sec.querySelector('.box'),sr=sec.getBoundingClientRect(),r=b.getBoundingClientRect();box={x:r.left-sr.left,y:r.top-sr.top,w:r.width,h:r.height};
   seed=77;E=[];const k=cl(w/1300,.62,1.1);for(let t=0;t<2600&&E.length<N;t++){const r=(t<160?rnd()*34+48:rnd()*26+22)*k,x=rnd()*w,y=120+rnd()*(h-130);
    const dx=Math.max(box.x-x,0,x-box.x-box.w),dy=Math.max(box.y-y,0,y-box.y-box.h);if(Math.hypot(dx,dy)<r*1.25+14)continue;
    if(E.some(e=>Math.hypot(e.x-x,e.y-y)<(e.r+r)*1.25+8))continue;E.push({x,y,r,a:(rnd()-.5)*1,bl:rnd()*7,lx:0,ly:0,st:E.length%3})}}
@@ -320,7 +332,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,R.y*K-gl_FragCoord.y)/K;
  function draw(){if(G){const f=new Float32Array(N*3);E.forEach((e,i)=>f.set([e.x,e.y,e.r],i*3));G.g.uniform3fv(G.u('E'),f);G.g.uniform4f(G.u('B'),box.x+box.w/2,box.y+box.h/2,box.w/2+26,box.h/2+22);G.draw(w,h)}
   if(T>nextSig&&!calm)move();const l=local(sec),age=sig?T-sig.t:9;const tg=age<2.1||(!l.in&&sig)?sig:l.in?l:{x:w/2,y:h/2};
   c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,w,h);const inkc='#f0eefc',bg='#1a17e6';
-  for(const e of E){const dx=tg.x-e.x,dy=tg.y-e.y,D=Math.hypot(dx,dy)||1,m=e.r*.4*Math.min(1,D/90),k=calm?1:.2;
+  const top=-sec.getBoundingClientRect().top;for(const e of E){if(e.y<top-90||e.y>top+innerHeight+90)continue;const dx=tg.x-e.x,dy=tg.y-e.y,D=Math.hypot(dx,dy)||1,m=e.r*.4*Math.min(1,D/90),k=calm?1:.2;
    e.lx+=(dx/D*m-e.lx)*k;e.ly+=(dy/D*m*.62-e.ly)*k;
    const b=(T+e.bl)%6.3,op=b<.26?Math.abs(b-.13)/.13:1,wide=age<.9?1.16:1,H=e.r*.98*op*wide;
    c.save();c.translate(e.x,e.y);c.rotate(e.a);const ca=Math.cos(-e.a),sa=Math.sin(-e.a),lx=e.lx*ca-e.ly*sa,ly=e.lx*sa+e.ly*ca;
@@ -411,22 +423,21 @@ function head(){const cv=$('#c-head'),c=cv.getContext('2d'),ul=$('#slabs');let w
 /* ---------- 5. slit-scan type ---------- */
 function smear(){const sec=$('#experience'),cv=$('#c-smear'),hs=$$('.jobs h3');
  const G=safe(()=>GL(cv,`uniform sampler2D A;uniform float X,W,my,Z;
-float t(vec2 p){return texture(A,p/R).r;}
 void main(){vec2 p=vec2(gl_FragCoord.x,R.y*K-gl_FragCoord.y)/K;float k=max(X-p.x,0.),n=k/X;
  float near=exp(-pow((p.y-my)/170.,2.));
  float am=smoothstep(0.,.45,n)*(26.+34.*n)*Z*(1.+.9*near);
  float y=p.y+am*(sin(k/(58.*Z)-T*1.05+p.y*.0021)+.55*sin(k/(27.*Z)-T*1.7+p.y*.005));
  float x=p.x>X?p.x:X+W*.5*(1.-cos(k/(88.*Z)))*(.75+.25*sin(T*.4+p.y*.01));
  y+=p.x>X?near*1.5*sin(p.x/16.+T*4.):0.;
- float f=4.6*Z,a=0.,b=0.,c=0.;
- for(int i=-2;i<3;i++){float j=float(i)*1.5*Z;a+=t(vec2(x,y+f+j));b+=t(vec2(x,y+j));c+=t(vec2(x,y-f+j));}a/=5.;b/=5.;c/=5.;
+ float g=textureLod(A,vec2(x,y)/R,4.6).r;if(g<.004){o=vec4(0,0,0,1);return;}
+ float L=max(0.,log2(K)+(p.x>X?.1:.8));float f=4.2*Z,a=textureLod(A,vec2(x,y+f)/R,L).r,b=textureLod(A,vec2(x,y)/R,L).r,c=textureLod(A,vec2(x,y-f)/R,L).r;
  vec3 v=a*(1.-b)*vec3(.08,.16,1.)+a*b*(1.-c)*vec3(.2,.85,1.)+a*b*c*vec3(1.,.176,.53)+(1.-a)*b*c*vec3(1.,.78,.1)+c*(1.-b)*(1.-a)*vec3(1.,.2,.06)+b*(1.-a)*(1.-c)*vec3(1.);
- float glow=0.;for(int i=-3;i<4;i++)glow+=t(vec2(x,y+float(i)*9.*Z));v+=vec3(.02,.03,.16)*glow*.3;
- v*=.86+.14*step(.34,fract(p.y/3.));v*=1.-.55*smoothstep(.55,1.,n)*0.;
+ v+=vec3(.02,.03,.16)*g*1.6;
+ v*=.86+.14*step(.34,fract(p.y/3.));
  o=vec4(v,1);}`));if(!G)return;const up=G.tex(0,'A');let w,h,X=100,W=100;
- function size(){[w,h]=fit(cv);const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const c=o.getContext('2d');c.scale(DPR,DPR);c.fillStyle='#000';c.fillRect(0,0,w,h);c.fillStyle='#fff';const s=sec.getBoundingClientRect();let mw=1e9;
+ function size(){w=cv.clientWidth;h=cv.clientHeight;G.fit();const o=document.createElement('canvas');o.width=w*DPR;o.height=h*DPR;const c=o.getContext('2d');c.scale(DPR,DPR);c.fillStyle='#000';c.fillRect(0,0,w,h);c.fillStyle='#fff';const s=sec.getBoundingClientRect();let mw=1e9;
   for(const e of hs){const r=e.getBoundingClientRect(),q=getComputedStyle(e);c.font=`${q.fontSize} Modak`;X=r.left-s.left;const m=c.measureText(e.textContent);mw=Math.min(mw,m.width);c.fillText(e.textContent,X+m.actualBoundingBoxLeft,r.bottom-s.top-r.height*.2)}W=mw*.55;
-  up(g=>g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,o))}
+  up(g=>{g.texImage2D(g.TEXTURE_2D,0,g.R8,g.RED,g.UNSIGNED_BYTE,o);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR)})}
  let my=-999;scene(sec,{size,draw(){const l=local(sec);my+=((l.in?l.y:-999)-my)*.12;G.g.uniform1f(G.u('X'),X);G.g.uniform1f(G.u('W'),W);G.g.uniform1f(G.u('my'),my);G.g.uniform1f(G.u('Z'),cl(w/1200,.55,1.1));G.draw(w,h)}});size()}
 
 /* ---------- 6. prize mushrooms ---------- */
@@ -481,7 +492,7 @@ function drips(){$$('.drip').forEach((sv,n)=>{let pts=[],w=0;const p=document.cr
 const boot=()=>{for(const f of[hero,eyes,aura,head,smear,shrooms,mouth,drips])safe(f);dirty=true;requestAnimationFrame(tick)};
 const fonts=Promise.all([document.fonts.load('80px Modak','MAYANK'),document.fonts.load('80px Modak','मयंक'),document.fonts.load('18px "Anek Latin"')]).catch(()=>{});
 Promise.race([fonts,new Promise(r=>setTimeout(r,3500))]).then(boot);
-document.fonts.ready.then(()=>setTimeout(()=>{for(const s of scenes)s.size&&s.size();dirty=true},300));
+let late=true;setTimeout(()=>{if(late)fonts.then(()=>{for(const s of scenes){s.fresh&&s.fresh();s.size&&s.size()}dirty=true})},3600);fonts.then(()=>late=false);
 }
 </script>
 </body>
